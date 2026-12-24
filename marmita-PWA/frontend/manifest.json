@@ -1,0 +1,9 @@
+{
+  "name": "Marmitaria Fator 3",
+  "short_name": "Fator 3",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#166534",
+  "icons": []
+}
