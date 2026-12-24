@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marmitaria PWA — FATOR 3</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="manifest" href="./manifest.json" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Marmitaria Fator 3</h1>
+      <p id="base-text" class="muted">A carregar base incluída...</p>
+    </div>
+    <span id="status-badge" class="badge">A verificar...</span>
+  </header>
+
+  <div id="closed-banner" class="banner hidden"></div>
+
+  <main class="container">
+    <section>
+      <h2>Menu Executivo</h2>
+      <div id="executivo-list" class="grid"></div>
+    </section>
+
+    <section>
+      <h2>Menu Especial do Dia</h2>
+      <div id="especial-list" class="grid"></div>
+    </section>
+
+    <section class="cart-box">
+      <h2>Carrinho</h2>
+      <div id="cart-items" class="cart-items"></div>
+
+      <form id="checkout-form" class="checkout-form">
+        <h3>Finalizar pedido</h3>
+        <label>
+          Nome
+          <input type="text" id="customer-name" required minlength="2" />
+        </label>
+        <label>
+          Telefone / WhatsApp
+          <input type="tel" id="customer-phone" required minlength="8" />
+        </label>
+
+        <fieldset class="inline-group">
+          <legend>Modalidade</legend>
+          <label><input type="radio" name="mode" value="delivery" checked /> Entrega</label>
+          <label><input type="radio" name="mode" value="dine_in" /> Comer na loja / Retirar</label>
+        </fieldset>
+
+        <div id="address-fields" class="address-box">
+          <label>Rua <input type="text" id="addr-street" /></label>
+          <label>Número <input type="text" id="addr-number" /></label>
+          <label>Bairro <input type="text" id="addr-neighborhood" /></label>
+          <label>Complemento / Referência <input type="text" id="addr-complement" /></label>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="needs-cutlery" />
+          Precisa de talher?
+        </label>
+
+        <label>
+          Forma de pagamento
+          <select id="payment-method">
+            <option value="pix">Pix</option>
+            <option value="debit">Cartão de Débito</option>
+            <option value="credit">Cartão de Crédito</option>
+            <option value="voucher">Vale refeição</option>
+          </select>
+        </label>
+
+        <div class="totals">
+          <div>Subtotal: <strong id="subtotal-val">R$ 0,00</strong></div>
+          <div>Acréscimo voucher: <strong id="voucher-val">R$ 0,00</strong></div>
+          <div class="total-line">Total: <strong id="total-val">R$ 0,00</strong></div>
+        </div>
+
+        <p id="form-error" class="error hidden"></p>
+        <button type="submit" id="submit-order-btn" class="btn primary">
+          Enviar pedido no WhatsApp
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="dish-modal" class="modal">
+    <form method="dialog" id="modal-form">
+      <h3 id="modal-title">Montar marmita</h3>
+
+      <fieldset class="inline-group">
+        <legend>Tamanho</legend>
+        <label><input type="radio" name="size" value="P" checked /> P</label>
+        <label><input type="radio" name="size" value="G" /> G</label>
+      </fieldset>
+
+      <label>
+        Quantidade
+        <input type="number" id="modal-qty" min="1" max="30" value="1" />
+      </label>
+
+      <fieldset>
+        <legend id="sides-legend">Acompanhamentos</legend>
+        <div id="sides-options" class="sides-grid"></div>
+      </fieldset>
+
+      <p id="modal-error" class="error hidden"></p>
+
+      <div class="modal-actions">
+        <button type="button" id="cancel-modal-btn" class="btn">Cancelar</button>
+        <button type="submit" class="btn primary">Adicionar ao carrinho</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
